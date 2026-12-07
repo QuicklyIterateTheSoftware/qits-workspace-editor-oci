@@ -29,9 +29,11 @@ release-request:
       # The credential is what qits-ci already put in QITS_MAVEN_AUTH_USR/PSW — the run's token
       # subject and token (qits-443) — read straight from the step's environment by
       # .qits-maven-settings.xml, so nothing here touches it.
-      QITS_MAVEN_CENTRAL_URL="https://mirror.qits.$qits_domain/mirror/maven/central" \
+      # The lease's addresses win (qits-3462): on a routed node they are the node mirror's.
+      export QITS_MAVEN_CENTRAL_URL="${QITS_MAVEN_CENTRAL_URL:-https://mirror.qits.$qits_domain/mirror/maven/central}"
+      export QITS_MAVEN_REPOSITORY_URL="${QITS_MAVEN_REPOSITORY_URL:-https://registry.qits.$qits_domain/artifacts/maven/maven}"
       ./mvnw -B -ntp -s .qits-maven-settings.xml verify \
-        -Dqits.maven.repository.url="https://registry.qits.$qits_domain/artifacts/maven/maven"
+        -Dqits.maven.repository.url="$QITS_MAVEN_REPOSITORY_URL"
 
 release:
   - image: qits/build-images/ci-base:latest
@@ -250,8 +252,10 @@ release:
       # The two hosts are code under the platform's public domain (qits-731); `wohlben.eu` covers a
       # qits-ci too old to inject $QITS_DOMAIN.
       qits_domain=${QITS_DOMAIN:-wohlben.eu}
-      QITS_MAVEN_CENTRAL_URL="https://mirror.qits.$qits_domain/mirror/maven/central" \
+      # The lease's addresses win (qits-3462): on a routed node they are the node mirror's.
+      export QITS_MAVEN_CENTRAL_URL="${QITS_MAVEN_CENTRAL_URL:-https://mirror.qits.$qits_domain/mirror/maven/central}"
+      export QITS_MAVEN_REPOSITORY_URL="${QITS_MAVEN_REPOSITORY_URL:-https://registry.qits.$qits_domain/artifacts/maven/maven}"
       ./mvnw -B -ntp -s .qits-maven-settings.xml -DskipTests \
-        -Dqits.maven.repository.url="https://registry.qits.$qits_domain/artifacts/maven/maven" \
+        -Dqits.maven.repository.url="$QITS_MAVEN_REPOSITORY_URL" \
         org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom \
         -DoutputFormat=json -DoutputName=sbom -DschemaVersion=1.6
