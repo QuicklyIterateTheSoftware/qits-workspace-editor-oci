@@ -3,7 +3,7 @@ artifacts:
   # The image: the oci archetype's `publish image` builds and pushes it through the platform's
   # image build.
   - { type: docker, name: qits/workspace-editor, sbom: sbom.json }
-  # The pin jar (pom.xml): `publish jars` in release-steps.yml packages it and writes
-  # `target/sbom.json` with makeBom; the platform's `stage artifacts` and `publish artifacts` then
-  # push the jar and pom to the Maven registry and submit the SBOM.
+  # The pin jar (pom.xml): the oci archetype runs its tests (`build and test`); the platform's
+  # `publish oci jars` packages it and writes `target/sbom.json` with makeBom; `stage artifacts` and
+  # `publish artifacts` then push the jar and pom to the Maven registry and submit the SBOM.
   - { type: maven, name: "eu.wohlben.qits:qits-workspace-editor-image", sbom: target/sbom.json }
