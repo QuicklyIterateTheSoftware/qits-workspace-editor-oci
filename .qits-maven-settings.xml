@@ -29,7 +29,7 @@
       <password>${env.QITS_MAVEN_AUTH_PSW}</password>
     </server>
     <!-- The same credential, for the mirror's central pull-through at
-         https://mirror.qits.$QITS_DOMAIN/mirror/maven/central, which answers 401 anonymously. -->
+         https://registry.qits.$QITS_DOMAIN/artifacts/maven/central, which answers 401 anonymously. -->
     <server>
       <id>qits-central-proxy</id>
       <username>${env.QITS_MAVEN_AUTH_USR}</username>
