@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "repository": "qits-workspace-editor-oci",
+  "projectSlug": "qits",
+  "version": "2027.102.190042",
+  "tag": "2027.102.190042",
+  "previousTag": "2027.102.181406",
+  "foldSha": "c6527c646cf2f94f4f42ea85e9df4dcae43599ca",
+  "releaseRequest": {
+    "id": "01a2d7c1-a4ed-74a2-9460-d5cbc06e8c09",
+    "qualifiedId": "qwoeo-rr-352",
+    "url": "https://qits.wohlben.eu/releases/requests/qwoeo-rr-352"
+  },
+  "sourceBranches": [],
+  "tickets": [],
+  "reports": [
+    "tests.json"
+  ]
+}
